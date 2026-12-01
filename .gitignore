@@ -1,0 +1,42 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Hyperledger Besu: node private keys (file bernama "key" tanpa ekstensi)
+# dan data ledger tiap node. Kunci & data dibuat ulang oleh script generate.
+key
+**/key
+*.priv
+blockchain/networkFiles/
+blockchain/nodes/*/data/
+blockchain/nodes/*/key
+blockchain/nodes/*/key.pub
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+out/
+cache/
+
+# Hardhat
+artifacts/
+coverage/
+coverage.json
+typechain-types/
+
+# Logs
+*.log
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
