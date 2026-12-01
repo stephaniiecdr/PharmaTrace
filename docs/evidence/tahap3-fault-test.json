@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-12-01T09:23:34.495Z",
+  "qbft": {
+    "n": 4,
+    "f": 1,
+    "quorum": 3
+  },
+  "phases": [
+    {
+      "label": "Fase A (4/4)",
+      "validatorsAlive": 4,
+      "windowSec": 30.046,
+      "startBlock": 114,
+      "endBlock": 129,
+      "blocksProduced": 15,
+      "regulatorBlock": 129,
+      "proposers": [
+        {
+          "node": "validator3",
+          "blocks": 3
+        },
+        {
+          "node": "validator2",
+          "blocks": 3
+        },
+        {
+          "node": "validator4",
+          "blocks": 4
+        },
+        {
+          "node": "validator1",
+          "blocks": 4
+        }
+      ]
+    },
+    {
+      "label": "Fase B (3/4)",
+      "validatorsAlive": 3,
+      "windowSec": 30.04,
+      "startBlock": 130,
+      "endBlock": 139,
+      "blocksProduced": 9,
+      "regulatorBlock": 139,
+      "proposers": [
+        {
+          "node": "validator3",
+          "blocks": 2
+        },
+        {
+          "node": "validator2",
+          "blocks": 3
+        },
+        {
+          "node": "validator4",
+          "blocks": 0
+        },
+        {
+          "node": "validator1",
+          "blocks": 3
+        }
+      ]
+    },
+    {
+      "label": "Fase C (2/4)",
+      "validatorsAlive": 2,
+      "windowSec": 30.036,
+      "startBlock": 139,
+      "endBlock": 139,
+      "blocksProduced": 0,
+      "regulatorBlock": 139,
+      "proposers": []
+    },
+    {
+      "label": "Fase D (4/4, pemulihan)",
+      "validatorsAlive": 4,
+      "recoverySec": 75.29,
+      "height": 147,
+      "heads": {
+        "validator1": 147,
+        "validator2": 147,
+        "validator3": 147,
+        "validator4": 147,
+        "regulator": 147
+      },
+      "identical": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Fase A: blok bertambah dengan 4 validator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fase B: jaringan TETAP membuat blok dengan 3/4 validator (f=1 ditoleransi)",
+      "ok": true,
+      "detail": "9 blok"
+    },
+    {
+      "name": "Fase B: validator4 yang mati tidak membuat blok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fase B: regulator tetap sinkron",
+      "ok": true,
+      "detail": "regulator=139, v1=139"
+    },
+    {
+      "name": "Fase C: blok BERHENTI karena kuorum 3 dari 4 tidak terpenuhi",
+      "ok": true,
+      "detail": "0 blok"
+    },
+    {
+      "name": "Fase D: jaringan pulih dan kembali membuat blok",
+      "ok": true,
+      "detail": "~75.29 dtk"
+    },
+    {
+      "name": "Fase D: kelima node kembali memiliki hash blok yang sama",
+      "ok": true,
+      "detail": "blok #147"
+    }
+  ]
+}

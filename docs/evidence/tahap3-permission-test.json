@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-01T09:19:09.119Z",
+  "outsiderEnodeId": "7448d7a84e029f4345ea306bbbef3f3ad56fe39356251934c00569a05b9c2581ec401aadb124ebb5c32053d7739eccf482581b568fe2bbabe1f44be2e8e34dac",
+  "outsiderPeerCount": 0,
+  "outsiderBlock": 0,
+  "consortiumBlock": 73,
+  "validator1PeerCount": 4,
+  "checks": [
+    {
+      "name": "Node penyusup berjalan (RPC merespons)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Penyusup tidak mendapat peer sama sekali",
+      "ok": true,
+      "detail": "peers=0"
+    },
+    {
+      "name": "Penyusup tidak menerima blok (tetap di blok 0)",
+      "ok": true,
+      "detail": "blok penyusup=0, konsorsium=73"
+    },
+    {
+      "name": "Penyusup tidak ada di daftar peer validator1",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

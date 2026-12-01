@@ -1,0 +1,250 @@
+{
+  "timestamp": "2026-12-01T09:17:49.048Z",
+  "headBlock": 33,
+  "status": [
+    {
+      "node": "validator1",
+      "org": "Produsen (Manufacturer)",
+      "role": "validator",
+      "address": "0x467e33e3e5ca6D717eE88F118464645c82600032",
+      "rpc": 8545,
+      "block": 33,
+      "peers": 4,
+      "chainId": 2026,
+      "syncing": false
+    },
+    {
+      "node": "validator2",
+      "org": "Distributor",
+      "role": "validator",
+      "address": "0x797E9A1519e44686B35b4383a943D4D542DFAEFE",
+      "rpc": 8546,
+      "block": 33,
+      "peers": 4,
+      "chainId": 2026,
+      "syncing": false
+    },
+    {
+      "node": "validator3",
+      "org": "Faskes (perwakilan Apotek/RS)",
+      "role": "validator",
+      "address": "0x8F7A6C3cA77A87ea939A7Fa7f99bD60330F35626",
+      "rpc": 8547,
+      "block": 33,
+      "peers": 4,
+      "chainId": 2026,
+      "syncing": false
+    },
+    {
+      "node": "validator4",
+      "org": "Auditor Independen",
+      "role": "validator",
+      "address": "0xB473e92dB5238C39E35F3F898577De4D639f4E8b",
+      "rpc": 8548,
+      "block": 33,
+      "peers": 4,
+      "chainId": 2026,
+      "syncing": false
+    },
+    {
+      "node": "regulator",
+      "org": "Regulator (observer, baca saja)",
+      "role": "observer",
+      "address": "0xCC6e7E1ACc4A2FBDc08c615fa1e1a954C5a9f087",
+      "rpc": 8549,
+      "block": 33,
+      "peers": 4,
+      "chainId": 2026,
+      "syncing": false
+    }
+  ],
+  "validatorLists": {
+    "validator1": [
+      "0x467e33e3e5ca6d717ee88f118464645c82600032",
+      "0x797e9a1519e44686b35b4383a943d4d542dfaefe",
+      "0x8f7a6c3ca77a87ea939a7fa7f99bd60330f35626",
+      "0xb473e92db5238c39e35f3f898577de4d639f4e8b"
+    ],
+    "validator2": [
+      "0x467e33e3e5ca6d717ee88f118464645c82600032",
+      "0x797e9a1519e44686b35b4383a943d4d542dfaefe",
+      "0x8f7a6c3ca77a87ea939a7fa7f99bd60330f35626",
+      "0xb473e92db5238c39e35f3f898577de4d639f4e8b"
+    ],
+    "validator3": [
+      "0x467e33e3e5ca6d717ee88f118464645c82600032",
+      "0x797e9a1519e44686b35b4383a943d4d542dfaefe",
+      "0x8f7a6c3ca77a87ea939a7fa7f99bd60330f35626",
+      "0xb473e92db5238c39e35f3f898577de4d639f4e8b"
+    ],
+    "validator4": [
+      "0x467e33e3e5ca6d717ee88f118464645c82600032",
+      "0x797e9a1519e44686b35b4383a943d4d542dfaefe",
+      "0x8f7a6c3ca77a87ea939a7fa7f99bd60330f35626",
+      "0xb473e92db5238c39e35f3f898577de4d639f4e8b"
+    ],
+    "regulator": [
+      "0x467e33e3e5ca6d717ee88f118464645c82600032",
+      "0x797e9a1519e44686b35b4383a943d4d542dfaefe",
+      "0x8f7a6c3ca77a87ea939a7fa7f99bd60330f35626",
+      "0xb473e92db5238c39e35f3f898577de4d639f4e8b"
+    ]
+  },
+  "signerMetrics": [
+    {
+      "node": "validator3",
+      "address": "0x8f7a6c3ca77a87ea939a7fa7f99bd60330f35626",
+      "proposedBlockCount": 8,
+      "lastProposedBlock": 30
+    },
+    {
+      "node": "validator2",
+      "address": "0x797e9a1519e44686b35b4383a943d4d542dfaefe",
+      "proposedBlockCount": 8,
+      "lastProposedBlock": 29
+    },
+    {
+      "node": "validator4",
+      "address": "0xb473e92db5238c39e35f3f898577de4d639f4e8b",
+      "proposedBlockCount": 8,
+      "lastProposedBlock": 31
+    },
+    {
+      "node": "validator1",
+      "address": "0x467e33e3e5ca6d717ee88f118464645c82600032",
+      "proposedBlockCount": 8,
+      "lastProposedBlock": 32
+    }
+  ],
+  "blockHashes": {
+    "validator1": "0xa77d27b2e8acb8dc6dc1576edf177c437ceba230ee5a94ad29579b94dd4b3d9e",
+    "validator2": "0xa77d27b2e8acb8dc6dc1576edf177c437ceba230ee5a94ad29579b94dd4b3d9e",
+    "validator3": "0xa77d27b2e8acb8dc6dc1576edf177c437ceba230ee5a94ad29579b94dd4b3d9e",
+    "validator4": "0xa77d27b2e8acb8dc6dc1576edf177c437ceba230ee5a94ad29579b94dd4b3d9e",
+    "regulator": "0xa77d27b2e8acb8dc6dc1576edf177c437ceba230ee5a94ad29579b94dd4b3d9e"
+  },
+  "nodesAllowlist": [
+    "enode://59edfc0c1f4bc109ac00e54e797548ef15a2c3e8a9ea2b2c1b4f1665e144772320b3d2ad6aa6f01eb788350c248a9e25a19832d46f91989785b9310436e93d95@172.30.70.11:30303",
+    "enode://a9a73af47cf957a090c86612f63eaa4d58088ca8969d2ed41314cb5fa1e97481e1f0328c89a82b909eb67efc654b4987cb96dea8428da6705e1e171a0011a2ef@172.30.70.12:30303",
+    "enode://9fd68bf86ce7330f7a173f5a12daa9523c7c0d122288ed65177aee9ae231046dcfe92c62e1c11be810e58649b44d7ad7db88a2e8cc2019f4e10928ae4cc63a04@172.30.70.13:30303",
+    "enode://b56207f459c57d5776ad54457bd89ca4645deb899e181d187066c90a435ed74a740ad82db8bf898e10a6a098b8639707d14617064f7098cbf035d9c6f3b8f7bf@172.30.70.14:30303",
+    "enode://f12400e9fb74273de188f79528e5c4c03e79c5dd1bcf2245cd3c2e339d6f4eb12beb92604d5f82b70195444cfa8a91dbf282f0cd94816b29531fa89f91044e52@172.30.70.15:30303"
+  ],
+  "checks": [
+    {
+      "name": "validator1 merespons RPC & chainId 2026",
+      "ok": true,
+      "detail": "block 33"
+    },
+    {
+      "name": "validator1 terhubung ke 4 peer lain",
+      "ok": true,
+      "detail": "peers=4"
+    },
+    {
+      "name": "validator2 merespons RPC & chainId 2026",
+      "ok": true,
+      "detail": "block 33"
+    },
+    {
+      "name": "validator2 terhubung ke 4 peer lain",
+      "ok": true,
+      "detail": "peers=4"
+    },
+    {
+      "name": "validator3 merespons RPC & chainId 2026",
+      "ok": true,
+      "detail": "block 33"
+    },
+    {
+      "name": "validator3 terhubung ke 4 peer lain",
+      "ok": true,
+      "detail": "peers=4"
+    },
+    {
+      "name": "validator4 merespons RPC & chainId 2026",
+      "ok": true,
+      "detail": "block 33"
+    },
+    {
+      "name": "validator4 terhubung ke 4 peer lain",
+      "ok": true,
+      "detail": "peers=4"
+    },
+    {
+      "name": "regulator merespons RPC & chainId 2026",
+      "ok": true,
+      "detail": "block 33"
+    },
+    {
+      "name": "regulator terhubung ke 4 peer lain",
+      "ok": true,
+      "detail": "peers=4"
+    },
+    {
+      "name": "validator1: validator = 4 alamat V1..V4",
+      "ok": true,
+      "detail": "4 validator"
+    },
+    {
+      "name": "validator2: validator = 4 alamat V1..V4",
+      "ok": true,
+      "detail": "4 validator"
+    },
+    {
+      "name": "validator3: validator = 4 alamat V1..V4",
+      "ok": true,
+      "detail": "4 validator"
+    },
+    {
+      "name": "validator4: validator = 4 alamat V1..V4",
+      "ok": true,
+      "detail": "4 validator"
+    },
+    {
+      "name": "regulator: validator = 4 alamat V1..V4",
+      "ok": true,
+      "detail": "4 validator"
+    },
+    {
+      "name": "Alamat node regulator TIDAK termasuk validator",
+      "ok": true,
+      "detail": "0xCC6e7E1ACc4A2FBDc08c615fa1e1a954C5a9f087"
+    },
+    {
+      "name": "Keempat validator bergiliran membuat blok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Regulator tidak pernah membuat blok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Kelima node (termasuk regulator) punya hash blok #33 yang sama",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Allowlist berisi tepat 5 node konsorsium",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Semua peer validator1 ada di allowlist",
+      "ok": true,
+      "detail": "4 peer"
+    },
+    {
+      "name": "Regulator dapat membaca ledger (eth_getBalance)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API ADMIN dinonaktifkan di node regulator",
+      "ok": true,
+      "detail": "Method not enabled"
+    }
+  ]
+}
