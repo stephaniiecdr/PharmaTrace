@@ -1,0 +1,162 @@
+{
+  "timestamp": "2026-12-01T10:01:33.571Z",
+  "contract": "0xb42738Cf252985CA22d399d705F4B88935ce6ff7",
+  "chainId": 2026,
+  "batchId": "BATCH-SMOKE-1796119277918",
+  "steps": [
+    {
+      "label": "1. Issue (Produsen)",
+      "role": "manufacturer",
+      "from": "0x22503D570cb7B9a094563Ac7903e8fa007f2063b",
+      "rpc": "http://127.0.0.1:8545",
+      "txHash": "0x10ade468c4fc1031ee94f124e6da0070ed0df8d742e3c41a7a91b4e5f6760374",
+      "block": 1211,
+      "gasUsed": "371861",
+      "effectiveGasPrice": "0",
+      "latencyMs": 1358,
+      "status": 1
+    },
+    {
+      "label": "2. Ship Produsen -> Distributor",
+      "role": "manufacturer",
+      "from": "0x22503D570cb7B9a094563Ac7903e8fa007f2063b",
+      "rpc": "http://127.0.0.1:8545",
+      "txHash": "0x542894c76091842e58f1001f4af4011cb488cc2872f1e9a6e02ec57a46b8ad3b",
+      "block": 1212,
+      "gasUsed": "201611",
+      "effectiveGasPrice": "0",
+      "latencyMs": 2155,
+      "status": 1
+    },
+    {
+      "label": "3. Receive (Distributor)",
+      "role": "distributor",
+      "from": "0x645d2727b5f84b6D3b2ABe1B6f6dB4063681AB24",
+      "rpc": "http://127.0.0.1:8546",
+      "txHash": "0xeaedf588710466ca27ef3aef5ce2f3679d81a60aeacf0cd32adde4b6f5b471ff",
+      "block": 1213,
+      "gasUsed": "183317",
+      "effectiveGasPrice": "0",
+      "latencyMs": 1728,
+      "status": 1
+    },
+    {
+      "label": "4. Ship Distributor -> Gudang",
+      "role": "distributor",
+      "from": "0x645d2727b5f84b6D3b2ABe1B6f6dB4063681AB24",
+      "rpc": "http://127.0.0.1:8546",
+      "txHash": "0x041bab3c1f3d90e3079ae8022bd258d09e7090af2d289c22c11b66d6c9b6011e",
+      "block": 1214,
+      "gasUsed": "203987",
+      "effectiveGasPrice": "0",
+      "latencyMs": 2157,
+      "status": 1
+    },
+    {
+      "label": "5. Receive 990 (Gudang) -> anomali otomatis",
+      "role": "warehouse",
+      "from": "0xD72a902e4626b9abd7f477522B6f13B686d07993",
+      "rpc": "http://127.0.0.1:8546",
+      "txHash": "0x3c1e4052f52de4cb90afb8e2b3175e06a996a90c1afb9d0656223f38dc91db94",
+      "block": 1215,
+      "gasUsed": "425145",
+      "effectiveGasPrice": "0",
+      "latencyMs": 2131,
+      "status": 1
+    },
+    {
+      "label": "6. Handover Gudang -> Apotek/RS",
+      "role": "warehouse",
+      "from": "0xD72a902e4626b9abd7f477522B6f13B686d07993",
+      "rpc": "http://127.0.0.1:8546",
+      "txHash": "0xb5dc0bfd56b148915376b5c2c7eb6c1f0240e38af5712f4527277ece8fd57c3c",
+      "block": 1216,
+      "gasUsed": "201665",
+      "effectiveGasPrice": "0",
+      "latencyMs": 1726,
+      "status": 1
+    },
+    {
+      "label": "7. Receive akhir (Apotek/RS)",
+      "role": "pharmacy",
+      "from": "0x36dCeeF81a891D6310cb0270cB2622D09aC9d669",
+      "rpc": "http://127.0.0.1:8547",
+      "txHash": "0x577a658a0332267bc6cf2d0b9d4cc3e6dafc084de720bddc787dfcf0fbf4c4c9",
+      "block": 1217,
+      "gasUsed": "180969",
+      "effectiveGasPrice": "0",
+      "latencyMs": 1889,
+      "status": 1
+    },
+    {
+      "label": "8. Report Anomaly (Apotek/RS)",
+      "role": "pharmacy",
+      "from": "0x36dCeeF81a891D6310cb0270cB2622D09aC9d669",
+      "rpc": "http://127.0.0.1:8547",
+      "txHash": "0xecc5cfb79df217180c1863bca24224e1e0db5f22a421633e8f61ffc4870175bb",
+      "block": 1218,
+      "gasUsed": "227698",
+      "effectiveGasPrice": "0",
+      "latencyMs": 2169,
+      "status": 1
+    }
+  ],
+  "summary": {
+    "transactions": 8,
+    "avgLatencyMs": 1914,
+    "minLatencyMs": 1358,
+    "maxLatencyMs": 2169
+  },
+  "checks": [
+    {
+      "name": "Regulator tidak bisa menerbitkan batch",
+      "ok": true,
+      "detail": "ditolak dengan AccessControlUnauthorizedAccount"
+    },
+    {
+      "name": "Regulator tidak bisa melaporkan anomali",
+      "ok": true,
+      "detail": "ditolak dengan AccessControlUnauthorizedAccount"
+    },
+    {
+      "name": "Auditor tidak bisa mengirim batch",
+      "ok": true,
+      "detail": "ditolak dengan UnauthorizedActor"
+    },
+    {
+      "name": "Batch Delivered tidak bisa dikirim ulang",
+      "ok": true,
+      "detail": "ditolak dengan InvalidStatus"
+    },
+    {
+      "name": "Penerimaan ganda ditolak",
+      "ok": true,
+      "detail": "ditolak dengan InvalidStatus"
+    },
+    {
+      "name": "Status akhir Delivered dan pemegang = Apotek/RS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Riwayat 9 aktivitas tercatat berurutan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2 anomali (1 otomatis selisih jumlah, 1 manual)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Hash dokumen asli terverifikasi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Hash dokumen yang diubah ditolak",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

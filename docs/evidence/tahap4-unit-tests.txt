@@ -1,0 +1,80 @@
+# Output 'npx hardhat test' - 2026-12-01T17:01:55+07:00
+No contracts to compile
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  PharmaTraceAccess - RBAC & komite
+    Deploy & role awal
+      ✔ mencatat 4 anggota komite pendiri (94ms)
+      ✔ memberi tepat satu role aktor ke setiap akun awal
+      ✔ tidak ada super-admin: deployer tidak memegang role apa pun
+      ✔ menolak konfigurasi komite / role awal yang tidak valid (38ms)
+    Manajemen role langsung dinonaktifkan
+      ✔ grantRole / revokeRole / renounceRole selalu ditolak, termasuk oleh anggota komite
+    Voting komite 3 dari 4
+      ✔ role baru baru berlaku setelah 3 persetujuan
+      ✔ pencabutan role lewat voting langsung memblokir aktivitas akun tersebut
+      ✔ hanya anggota komite yang boleh mengusulkan dan menyetujui
+      ✔ menolak persetujuan ganda, proposal yang sudah dieksekusi, dan proposal yang tidak ada
+      ✔ COMMITTEE_ROLE dan DEFAULT_ADMIN_ROLE tidak dapat diusulkan (kuorum komite terlindungi)
+      ✔ menolak alamat nol, akun yang sudah punya role aktor, dan pencabutan role yang tidak dimiliki
+      ✔ memvalidasi ulang saat eksekusi: proposal kedua untuk akun yang sama gagal
+      ✔ akun yang dicabut dapat diberi role baru lewat voting berikutnya
+    Regulator & auditor tanpa hak tulis distribusi
+      ✔ regulator ditolak di kelima aktivitas
+      ✔ regulator dan auditor tetap dapat membaca batch, riwayat, dan verifikasi hash
+
+  PharmaTrace - alur distribusi
+    1. Issue Batch
+      ✔ Manufacturer menerbitkan batch: data, status, riwayat, dan event tercatat
+      ✔ hanya Manufacturer yang boleh menerbitkan batch
+      ✔ menolak batch ID ganda
+      ✔ validasi input: ID/nama kosong atau terlalu panjang, jumlah 0, kedaluwarsa lampau, hash kosong
+    2. Ship Batch
+      ✔ tidak bisa mengirim batch yang belum diterbitkan
+      ✔ Manufacturer mengirim ke Distributor: status InTransit, pendingQuantity & pendingRecipient tercatat
+      ✔ Manufacturer hanya boleh mengirim ke Distributor
+      ✔ Distributor hanya boleh mengirim ke Warehouse atau Pharmacy/Hospital
+      ✔ menolak pengiriman ganda saat batch masih InTransit
+      ✔ Distributor tidak bisa mengirim batch yang belum ia terima (urutan salah)
+      ✔ hanya pemegang batch yang boleh mengirim
+      ✔ aktor tanpa role pengirim ditolak dan hash dokumen wajib diisi
+    3. Receive Batch
+      ✔ tidak bisa menerima batch yang belum dikirim
+      ✔ Distributor menerima batch: pemegang, jumlah, dan status diperbarui
+      ✔ hanya penerima yang ditunjuk yang boleh menerima (konfirmasi dua pihak)
+      ✔ menolak penerimaan berulang tanpa pengiriman baru
+      ✔ jumlah diterima harus > 0 dan tidak melebihi jumlah yang dikirim
+      ✔ jumlah kurang memicu anomali otomatis dan currentQuantity = jumlah aktual
+      ✔ pengiriman berikutnya memakai jumlah aktual, dan validasi membandingkan dengan jumlah yang benar-benar dikirim
+      ✔ penerima yang role-nya dicabut komite saat batch di jalan tidak bisa menerima
+    4. Handover (Warehouse -> Pharmacy/Hospital)
+      ✔ Warehouse menerima batch lalu melakukan Handover ke Pharmacy/Hospital
+      ✔ hanya Warehouse yang boleh melakukan Handover
+      ✔ Handover hanya ke Pharmacy/Hospital, hanya oleh pemegang, dan hanya setelah batch diterima
+    Penerimaan akhir & status Delivered
+      ✔ Pharmacy/Hospital menerima setelah Handover: status Delivered
+      ✔ Distributor mengirim langsung ke Pharmacy/Hospital: status Delivered
+      ✔ batch yang sudah Delivered tidak dapat dikirim atau di-handover kembali
+    5. Report Anomaly
+      ✔ Pharmacy/Hospital pemegang batch melaporkan anomali
+      ✔ Pharmacy/Hospital yang sedang dituju (InTransit) boleh melapor; bukti boleh kosong
+      ✔ Pharmacy/Hospital yang tidak terlibat dengan batch ditolak
+      ✔ hanya Pharmacy/Hospital yang boleh melapor anomali secara manual
+      ✔ validasi deskripsi anomali (tidak kosong, maksimal 280 karakter) dan batch harus ada
+    Riwayat & verifikasi (alur lengkap)
+      ✔ alur penuh Manufacturer -> Distributor -> Warehouse -> Pharmacy tercatat berurutan
+      ✔ verifikasi hash: dokumen tercatat = true, dokumen diubah = false
+      ✔ beberapa batch tercatat terpisah; batch yang tidak ada ditolak saat dibaca
+      ✔ timestamp setiap aktivitas = waktu blok transaksinya
+
+
+  50 passing (571ms)
+
+
+50 passing (50 mocha)
+
