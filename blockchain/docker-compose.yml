@@ -1,0 +1,142 @@
+# PharmaTrace - jaringan konsorsium Hyperledger Besu (konsensus QBFT)
+#
+# 5 node sesuai AF3 (slide 8, 9, 11):
+#   validator1  Produsen                      -> validator QBFT
+#   validator2  Distributor                   -> validator QBFT
+#   validator3  Faskes (perwakilan Apotek/RS) -> validator QBFT
+#   validator4  Auditor Independen            -> validator QBFT
+#   regulator   Regulator                     -> full node observer (BUKAN validator)
+#
+# Siapa validator ditentukan oleh extraData di genesis.json (4 alamat validator).
+# Node regulator memakai kunci yang tidak ada di daftar itu, sehingga ia ikut
+# menyimpan & memverifikasi blok, tetapi tidak membuat/menyetujui blok.
+#
+# Jalankan lewat: npm run network:setup  lalu  npm run network:start
+
+name: pharmatrace
+
+x-besu-common: &besu-common
+  image: hyperledger/besu:26.10.2
+  restart: unless-stopped
+  mem_limit: 1g                    # batas RAM container (5 node x 1 GB < 8 GB Docker VM)
+  networks: [besu-net]
+  environment: &besu-env
+    BESU_OPTS: "-Xms256m -Xmx512m" # batas heap Java di dalam batas container
+    BESU_DATA_PATH: /opt/besu/data
+    BESU_GENESIS_FILE: /config/genesis.json
+    BESU_NODE_PRIVATE_KEY_FILE: /config/key
+    # Peer tetap + discovery dimatikan: node hanya menghubungi anggota konsorsium.
+    BESU_STATIC_NODES_FILE: /config/static-nodes.json
+    BESU_DISCOVERY_ENABLED: "false"
+    # Permissioning: koneksi dari/ke node di luar allowlist ditolak.
+    BESU_PERMISSIONS_NODES_CONFIG_FILE_ENABLED: "true"
+    BESU_PERMISSIONS_NODES_CONFIG_FILE: /config/permissions_config.toml
+    BESU_P2P_PORT: "30303"
+    BESU_SYNC_MODE: FULL           # setiap node mengeksekusi & memverifikasi semua blok
+    BESU_MIN_GAS_PRICE: "0"        # jaringan privat: transaksi tanpa biaya gas
+    BESU_RPC_HTTP_ENABLED: "true"
+    BESU_RPC_HTTP_HOST: 0.0.0.0
+    BESU_RPC_HTTP_PORT: "8545"
+    BESU_RPC_HTTP_API: ETH,NET,WEB3,QBFT,ADMIN,TXPOOL,PERM
+    BESU_RPC_HTTP_CORS_ORIGINS: "*" # development lokal (RPC hanya di-bind ke 127.0.0.1)
+    BESU_HOST_ALLOWLIST: "*"
+    BESU_LOGGING: INFO
+
+services:
+  validator1:
+    <<: *besu-common
+    container_name: pharmatrace-validator1
+    environment:
+      <<: *besu-env
+      BESU_P2P_HOST: 172.30.70.11
+    volumes:
+      - validator1-data:/opt/besu/data
+      - ./networkFiles/nodes/validator1/key:/config/key:ro
+      - ./networkFiles/genesis.json:/config/genesis.json:ro
+      - ./networkFiles/static-nodes.json:/config/static-nodes.json:ro
+      - ./networkFiles/permissions_config.toml:/config/permissions_config.toml:ro
+    ports: ["127.0.0.1:8545:8545"]
+    networks:
+      besu-net: { ipv4_address: 172.30.70.11 }
+
+  validator2:
+    <<: *besu-common
+    container_name: pharmatrace-validator2
+    environment:
+      <<: *besu-env
+      BESU_P2P_HOST: 172.30.70.12
+    volumes:
+      - validator2-data:/opt/besu/data
+      - ./networkFiles/nodes/validator2/key:/config/key:ro
+      - ./networkFiles/genesis.json:/config/genesis.json:ro
+      - ./networkFiles/static-nodes.json:/config/static-nodes.json:ro
+      - ./networkFiles/permissions_config.toml:/config/permissions_config.toml:ro
+    ports: ["127.0.0.1:8546:8545"]
+    networks:
+      besu-net: { ipv4_address: 172.30.70.12 }
+
+  validator3:
+    <<: *besu-common
+    container_name: pharmatrace-validator3
+    environment:
+      <<: *besu-env
+      BESU_P2P_HOST: 172.30.70.13
+    volumes:
+      - validator3-data:/opt/besu/data
+      - ./networkFiles/nodes/validator3/key:/config/key:ro
+      - ./networkFiles/genesis.json:/config/genesis.json:ro
+      - ./networkFiles/static-nodes.json:/config/static-nodes.json:ro
+      - ./networkFiles/permissions_config.toml:/config/permissions_config.toml:ro
+    ports: ["127.0.0.1:8547:8545"]
+    networks:
+      besu-net: { ipv4_address: 172.30.70.13 }
+
+  validator4:
+    <<: *besu-common
+    container_name: pharmatrace-validator4
+    environment:
+      <<: *besu-env
+      BESU_P2P_HOST: 172.30.70.14
+    volumes:
+      - validator4-data:/opt/besu/data
+      - ./networkFiles/nodes/validator4/key:/config/key:ro
+      - ./networkFiles/genesis.json:/config/genesis.json:ro
+      - ./networkFiles/static-nodes.json:/config/static-nodes.json:ro
+      - ./networkFiles/permissions_config.toml:/config/permissions_config.toml:ro
+    ports: ["127.0.0.1:8548:8545"]
+    networks:
+      besu-net: { ipv4_address: 172.30.70.14 }
+
+  regulator:
+    <<: *besu-common
+    container_name: pharmatrace-regulator
+    environment:
+      <<: *besu-env
+      BESU_P2P_HOST: 172.30.70.15
+      # Observer: tanpa ADMIN/TXPOOL/PERM, hanya API untuk membaca ledger & status QBFT.
+      BESU_RPC_HTTP_API: ETH,NET,WEB3,QBFT
+    volumes:
+      - regulator-data:/opt/besu/data
+      - ./networkFiles/nodes/regulator/key:/config/key:ro
+      - ./networkFiles/genesis.json:/config/genesis.json:ro
+      - ./networkFiles/static-nodes.json:/config/static-nodes.json:ro
+      - ./networkFiles/permissions_config.toml:/config/permissions_config.toml:ro
+    ports: ["127.0.0.1:8549:8545"]
+    networks:
+      besu-net: { ipv4_address: 172.30.70.15 }
+
+networks:
+  besu-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.70.0/24
+
+# Data ledger tiap node di Docker volume (tetap ada setelah 'network:stop',
+# dihapus hanya oleh 'network:reset').
+volumes:
+  validator1-data:
+  validator2-data:
+  validator3-data:
+  validator4-data:
+  regulator-data:
