@@ -14,7 +14,9 @@
     "network:reset": "node blockchain/scripts/network.mjs reset",
     "network:check": "node blockchain/scripts/check-network.mjs",
     "network:permission-test": "node blockchain/scripts/permission-test.mjs",
-    "network:fault-test":"node blockchain/scripts/fault-test.mjs"
+    "network:fault-test": "node blockchain/scripts/fault-test.mjs",
+    "deploy:besu": "hardhat run scripts/deploy.js --network besu",
+    "smoke:besu": "node scripts/smoke-besu.js"
   },
   "license": "MIT",
   "devDependencies": {
