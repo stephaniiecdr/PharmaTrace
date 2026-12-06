@@ -32,6 +32,13 @@ coverage/
 coverage.json
 typechain-types/
 
+# Alamat kontrak + ABI hasil 'npm run deploy:besu'. Berbeda di setiap laptop
+# (tiap anggota menjalankan jaringan Besu sendiri), jadi dibuat ulang, bukan di-commit.
+frontend/src/contract/PharmaTrace.json
+
+# Catatan lokal / prompt serah terima antar-anggota (tidak bagian dari luaran proyek)
+handoff/
+
 # Logs
 *.log
 
