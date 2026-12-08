@@ -77,7 +77,9 @@ async function ensureExpectedChain(provider) {
       { chainId: "0x7ea" },
     ]);
   } catch (error) {
-    if (Number(error?.code) !== 4902) throw error;
+    // ethers v6 membungkus error MetaMask: kode EIP-1193 asli ada di error.error.code.
+    const code = Number(error?.error?.code ?? error?.code);
+    if (code !== 4902) throw error;
     await provider.send("wallet_addEthereumChain", [
       {
         chainId: "0x7ea",
@@ -171,8 +173,11 @@ export function translateContractError(error, contract) {
   if (/user rejected|user denied|rejected the request/i.test(message)) {
     return "Permintaan ditolak di MetaMask.";
   }
-  if (/could not coalesce|missing revert data/i.test(message)) {
+  if (/missing revert data/i.test(message)) {
     return "Transaksi ditolak kontrak. Periksa role, status batch, penerima, dan jumlah.";
+  }
+  if (/could not coalesce/i.test(message)) {
+    return `Permintaan ke MetaMask gagal: ${error?.error?.message ?? message}`;
   }
   return `Transaksi gagal: ${message}`;
 }
