@@ -51,10 +51,12 @@ export async function connectWallet(deployment) {
     throw new Error("MetaMask belum terpasang atau tidak tersedia di browser ini.");
   }
 
-  const provider = new BrowserProvider(window.ethereum);
-  await provider.send("eth_requestAccounts", []);
-  await ensureExpectedChain(provider);
+  const initialProvider = new BrowserProvider(window.ethereum);
+  await initialProvider.send("eth_requestAccounts", []);
+  await ensureExpectedChain(initialProvider);
 
+  // Provider baru setelah (mungkin) pindah jaringan: ethers menyimpan chainId lama di provider sebelumnya.
+  const provider = new BrowserProvider(window.ethereum);
   const signer = await provider.getSigner();
   const contract = new Contract(deployment.address, deployment.abi, signer);
   return {
@@ -72,25 +74,25 @@ async function ensureExpectedChain(provider) {
 
   try {
     await provider.send("wallet_switchEthereumChain", [
-      { chainId: "0x7e2" },
+      { chainId: "0x7ea" },
     ]);
   } catch (error) {
     if (Number(error?.code) !== 4902) throw error;
     await provider.send("wallet_addEthereumChain", [
       {
-        chainId: "0x7e2",
+        chainId: "0x7ea",
         chainName: "PharmaTrace Local",
         nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
         rpcUrls: [RPC_URL],
       },
     ]);
     await provider.send("wallet_switchEthereumChain", [
-      { chainId: "0x7e2" },
+      { chainId: "0x7ea" },
     ]);
   }
 
-  const switched = await provider.getNetwork();
-  if (switched.chainId !== EXPECTED_CHAIN_ID) {
+  const switchedChainId = BigInt(await provider.send("eth_chainId", []));
+  if (switchedChainId !== EXPECTED_CHAIN_ID) {
     throw new Error("Jaringan aktif bukan PharmaTrace Local (chainId 2026).");
   }
 }
@@ -132,7 +134,7 @@ export function translateContractError(error, contract) {
       case "BatchNotFound":
         return `Batch "${first}" tidak ditemukan.`;
       case "InvalidStatus":
-        return `Tindakan tidak sesuai dengan status batch saat ini (${first}).`;
+        return `Tindakan tidak sesuai dengan status batch saat ini (${STATUS_LABELS[Number(first)] ?? first}).`;
       case "NotCurrentHolder":
         return `Akun pengirim bukan pemegang batch saat ini (${second}).`;
       case "NotPendingRecipient":
