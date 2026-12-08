@@ -27,7 +27,7 @@ export const STATUS_LABELS = [
   "Diterbitkan",
   "Dalam pengiriman",
   "Diterima",
-  "Terkirim akhir",
+  "Sampai di faskes",
 ];
 
 export const ACTIVITY_LABELS = [
