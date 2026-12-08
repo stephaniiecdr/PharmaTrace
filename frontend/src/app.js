@@ -212,7 +212,7 @@ async function refreshData() {
     const ids = await state.readContract.getAllBatchIds();
     state.batches = await Promise.all(
       ids.map(async (batchId) => ({
-        ...(await state.readContract.getBatch(batchId)),
+        ...(await state.readContract.getBatch(batchId)).toObject(),
         batchId,
       })),
     );
