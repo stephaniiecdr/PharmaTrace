@@ -7,6 +7,10 @@
 // - Alamat akun per peran diambil dari blockchain/networkFiles/accounts.json (hasil network:setup).
 // - Komite = 4 anggota pendiri / organisasi validator AF3: Produsen, Distributor, Faskes (Pharmacy), Auditor.
 // - Hasil (alamat kontrak + ABI) ditulis ke frontend/src/contract/PharmaTrace.json untuk dipakai frontend.
+// - Bukti docs/evidence/tahap4-deploy.json (ter-commit) hanya ditulis bila SAVE_EVIDENCE=1, supaya
+//   deploy di laptop lain tidak menimpa bukti resmi. `hardhat run` tidak meneruskan flag --save ke script.
+//     PowerShell: $env:SAVE_EVIDENCE=1; npm run deploy:besu
+//     Bash      : SAVE_EVIDENCE=1 npm run deploy:besu
 import fs from "node:fs";
 import path from "node:path";
 import { network } from "hardhat";
@@ -76,11 +80,19 @@ const deployment = {
 fs.mkdirSync(path.dirname(FRONTEND_FILE), { recursive: true });
 fs.writeFileSync(FRONTEND_FILE, JSON.stringify(deployment, null, 2) + "\n");
 
-const { abi, ...evidence } = deployment;
-fs.mkdirSync(path.dirname(EVIDENCE_FILE), { recursive: true });
-fs.writeFileSync(EVIDENCE_FILE, JSON.stringify({ ...evidence, gasUsed: receipt.gasUsed.toString(), effectiveGasPrice: receipt.gasPrice.toString() }, null, 2) + "\n");
+const saveEvidence = process.env.SAVE_EVIDENCE === "1";
+if (saveEvidence) {
+  const { abi, ...evidence } = deployment;
+  fs.mkdirSync(path.dirname(EVIDENCE_FILE), { recursive: true });
+  fs.writeFileSync(EVIDENCE_FILE, JSON.stringify({ ...evidence, gasUsed: receipt.gasUsed.toString(), effectiveGasPrice: receipt.gasPrice.toString() }, null, 2) + "\n");
+}
 
 console.log(`Kontrak   : ${address}`);
 console.log(`Tx deploy : ${deployTx.hash} (blok ${receipt.blockNumber}, gasUsed ${receipt.gasUsed}, gasPrice ${receipt.gasPrice})`);
 console.log(`Komite    : ${onchainCommittee.join(", ")}`);
 console.log(`ABI + alamat ditulis ke ${path.relative(ROOT, FRONTEND_FILE)}`);
+console.log(
+  saveEvidence
+    ? `Bukti deploy ditulis ke ${path.relative(ROOT, EVIDENCE_FILE)}`
+    : `Bukti deploy TIDAK ditulis (set SAVE_EVIDENCE=1 untuk menyimpan ke ${path.relative(ROOT, EVIDENCE_FILE)})`
+);
